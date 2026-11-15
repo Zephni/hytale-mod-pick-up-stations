@@ -1,0 +1,19 @@
+{
+  "Group": "MugHeadStudios",
+  "Name": "PickUpStations",
+  "Version": "1.0.0",
+  "Description": "Crouch and interact to move workstations with their stored items and state. Includes personal controls and carry modes.",
+  "Authors": [
+    { "Name": "MugHeadStudios" }
+  ],
+  "Main": "dev.pickupstations.PickUpStationsPlugin",
+  "ServerVersion": ">=0.7.0 <0.8.0",
+  "Dependencies": {
+    "Hytale:BlockModule": "*",
+    "Hytale:EntityModule": "*",
+    "Hytale:InteractionModule": "*"
+  },
+  "OptionalDependencies": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true
+}
