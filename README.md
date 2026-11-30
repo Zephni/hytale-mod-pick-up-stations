@@ -1,4 +1,4 @@
-# Pick Up Stations - Hytale 0.7.x
+# Pick Up Stations - Hytale 0.7.x and 0.8
 
 A mod by **MugHeadStudios** (`MugHeadStudios:PickUpStations`).
 
@@ -99,7 +99,7 @@ and their filters are not changed to implement the ground-loot restriction.
 2. Copy `build\PickUpStations-1.0.0.jar` into
    `%APPDATA%\Hytale\UserData\Mods`.
    Replace the existing JAR when updating.
-3. Start Hytale **0.7.x**, enable **PickUpStations** in the world's mod list, and
+3. Start Hytale **0.7.x** or **0.8** (pre-release 0.8.0-pre.7 or later), enable **PickUpStations** in the world's mod list, and
    load the world. Restart the game if the newly copied mod is not listed.
 4. Crouch and press Interact (default CTRL + F) at a closed station within five
    blocks. An empty hand works, as does holding an item. The plugin confirms
@@ -127,7 +127,7 @@ Stop the server, back up its universe, and put the production JAR in the
 server's `mods` directory (relative to the server's working directory). Restart
 the server. Its log should report `Enabled plugin MugHeadStudios:PickUpStations`.
 
-The server must run Hytale 0.7.x with Java 25. Players do not need to install a
+The server must run Hytale 0.7.x or 0.8 (0.8.0-pre.7 or later) with Java 25. Players do not need to install a
 separate client plugin. See the official
 [Hytale Server Manual](https://support.hytale.com/hc/en-us/articles/45326769420827-Hytale-Server-Manual)
 for server setup and general mod installation.
@@ -135,7 +135,7 @@ for server setup and general mod installation.
 ## Build
 
 Requires **JDK 25**, including `java`, `javac` and `jar` on `PATH`, and a legally
-installed Hytale 0.7.x server JAR. No Maven/Gradle installation or downloads are
+installed Hytale 0.7.x or 0.8 server JAR. No Maven/Gradle installation or downloads are
 required. The server and game assets are not bundled.
 
 ```powershell
@@ -156,10 +156,21 @@ also copies the production JAR to `%APPDATA%\Hytale\UserData\Mods`, creating
 the directory if needed and replacing the existing `PickUpStations-1.0.0.jar`.
 Close your world before building and reopen it afterward to load the update.
 Copy failures fail the build rather than reporting a successful installation.
-The plugin manifest declares support for `>=0.7.0 <0.8.0`; the build accepts
-only stable 0.7.x server JARs and compiles against the supplied version. Building
-against one patch release does not independently verify every release in the
-declared range. Version 1.0.0 was built and tested against Hytale **0.7.7**.
+The plugin manifest declares support for `>=0.7.0 <0.8.0 || >=0.8.0-pre.7 <0.9.0`,
+so one JAR runs on both the release (0.7.x) and pre-release (0.8) patchlines.
+Hytale's version check excludes pre-releases from a plain `<0.9.0` range, hence the
+second clause. 0.8 added a `ChunkGrid` first argument to the `UseBlockEvent.Pre` and
+`BreakBlockEvent` constructors; `BlockEventCompat` picks the right constructor at
+runtime. The build compiles against the release server and, when the pre-release
+is installed, also compiles the sources against it (`-CheckServerJar`) so API
+differences fail the build. Building against one patch release does not
+independently verify every release in the declared range.
+
+On Windows, `build.bat` runs `build.ps1` (arguments pass through, for example
+`build.bat -Test` or `build.bat -NoInstall`). Installation also copies the JAR to
+`%APPDATA%\Hytale\data\pre-release\Mods` when the pre-release is installed, and removes
+any other `PickUpStations*.jar` from both Mods folders after backing it up to
+`build\old-installed`.
 
 `distribution\icon.png` is the master 400 x 400 listing artwork. Do not
 overwrite it.
@@ -193,13 +204,10 @@ overwrite it.
 
 ## Validation
 
-Run the native tests from **PowerShell 7** (`pwsh`). Windows PowerShell 5.1
-stops the script when the test server writes to its error stream.
-
 ```powershell
-pwsh -NoProfile -File .\build.ps1 -Test
+.\build.ps1 -Test
 # If Assets.zip is not beside the Server directory:
-pwsh -NoProfile -File .\build.ps1 -Test -ServerJar "D:\Hytale\Server\HytaleServer.jar" -AssetsZip "D:\Hytale\Assets.zip"
+.\build.ps1 -Test -ServerJar "D:\Hytale\Server\HytaleServer.jar" -AssetsZip "D:\Hytale\Assets.zip"
 ```
 
 This compiles the production mod, then starts an isolated offline Hytale server

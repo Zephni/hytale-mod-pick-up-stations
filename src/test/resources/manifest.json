@@ -3,7 +3,7 @@
   "Name": "PickUpStations",
   "Version": "1.0.0",
   "Main": "dev.pickupstations.StationPickupTest",
-  "ServerVersion": ">=0.7.0 <0.8.0",
+  "ServerVersion": ">=0.7.0 <0.8.0 || >=0.8.0-pre.7 <0.9.0",
   "Dependencies": {
     "Hytale:BlockModule": "*",
     "Hytale:EntityModule": "*",

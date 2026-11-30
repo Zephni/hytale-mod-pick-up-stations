@@ -166,7 +166,7 @@ final class StationPickupSystem extends EntityEventSystem<EntityStore, Interacti
             return;
         }
 
-        var useEvent = new UseBlockEvent.Pre(InteractionType.Use, event.getContext(),
+        var useEvent = BlockEventCompat.usePre(chunks, InteractionType.Use, event.getContext(),
                 new Vector3i(position), blockType);
         commands.invoke(playerRef, useEvent);
         if (useEvent.isCancelled()) {
@@ -175,7 +175,7 @@ final class StationPickupSystem extends EntityEventSystem<EntityStore, Interacti
         }
         int originalBlock = section.get(position.x, position.y, position.z);
         int rotation = section.getRotationIndex(position.x, position.y, position.z);
-        var breakEvent = new BreakBlockEvent(event.getContext().getHeldItem(),
+        var breakEvent = BlockEventCompat.breakBlock(chunks, event.getContext().getHeldItem(),
                 new Vector3i(position), blockType);
         commands.invoke(playerRef, breakEvent);
         if (breakEvent.isCancelled() || !position.equals(breakEvent.getTargetBlock())) {
