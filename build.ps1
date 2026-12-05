@@ -72,7 +72,7 @@ if ($CheckServerJar -and (Test-Path -LiteralPath $CheckServerJar -PathType Leaf)
 }
 
 Copy-Item (Join-Path $PSScriptRoot "src\main\resources\*") $classes -Recurse -Force
-$output = Join-Path $build "PickUpStations-1.0.0.jar"
+$output = Join-Path $build "PickUpStations-1.1.0.jar"
 & jar --create --file $output -C $classes .
 if ($LASTEXITCODE -ne 0) { throw "JAR packaging failed." }
 
