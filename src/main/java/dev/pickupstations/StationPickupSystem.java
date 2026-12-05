@@ -255,9 +255,7 @@ final class StationPickupSystem extends EntityEventSystem<EntityStore, Interacti
     }
 
     static boolean isPickupStation(BlockType blockType) {
-        var item = blockType == null ? null : blockType.getItem();
-        return item != null && item.getId().startsWith("Bench_")
-                && BlockEntity.declaresComponent(blockType, BenchBlock.getComponentType());
+        return StationRules.current().isPickupStation(blockType);
     }
 
     static boolean isPickupGesture(InteractionType type, boolean crouching, StationPickupSettings settings) {

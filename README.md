@@ -45,8 +45,10 @@ visible until you put the station down.
 
 ## Supported stations
 
-A block is supported when its item ID starts with `Bench_` and the block
-declares Hytale's workstation (`BenchBlock`) data. Against Hytale 0.7.7 that is
+A block is supported when it has an item form and declares Hytale's workstation
+(`BenchBlock`) data, whatever its ID. That includes workstations added by other mods,
+provided they use the vanilla `BenchBlock` component (1.0 only accepted `Bench_*` IDs).
+Against Hytale 0.7.7 the vanilla set is
 16 stations (53 block variants, including upgraded tiers and states):
 
 - Alchemy, Arcane, Armory, Armour, Builders, Campfire, Cooking, Farming,
@@ -59,6 +61,19 @@ containers are not affected either (use Pick Up Chests for chests). The list is
 detected from the installed game assets when the server starts, so it follows
 whatever stations a given Hytale build defines. No new recipes, client patching
 or external libraries are needed.
+
+### Server options (`StationSupport.json`)
+
+The plugin reads `StationSupport.json` from its data folder (typically
+`mods/MugHeadStudios_PickUpStations/`) and tries to write the defaults there on start.
+If it isn't there, create it:
+
+```json
+{ "BenchPrefixOnly": false, "BlockedIds": [] }
+```
+
+- `BenchPrefixOnly: true` restores the 1.0 rule (only `Bench_*` items).
+- `BlockedIds` lists item or block ids that must never be picked up.
 
 ## Personal settings and carry mode
 
@@ -133,6 +148,12 @@ separate client plugin. See the official
 for server setup and general mod installation.
 
 ## Build
+
+On Linux/macOS, `./build.sh --server-jar PATH [--check-server-jar PATH] [--assets-zip PATH] [--test]`
+does the same compile, compile-check, package and native test steps as `build.ps1`
+(without the Windows install step). The official server JARs are published at
+`https://maven.hytale.com/release` and `https://maven.hytale.com/pre-release`
+(`com.hypixel.hytale:Server`); `Assets.zip` still comes from your own Hytale install.
 
 Requires **JDK 25**, including `java`, `javac` and `jar` on `PATH`, and a legally
 installed Hytale 0.7.x or 0.8 server JAR. No Maven/Gradle installation or downloads are

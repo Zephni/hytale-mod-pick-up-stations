@@ -62,7 +62,16 @@ public final class StationPickupTest extends JavaPlugin {
             }
         }
         assert stationItems.contains("Bench_WorkBench") : "Workbench must be supported: " + stationItems;
-        assert stationItems.stream().allMatch(id -> id.startsWith("Bench_")) : stationItems;
+        writeStationDump(nativeBlocks);
+        for (var block : nativeBlocks.values()) {
+            if (StationPickupSystem.isPickupStation(block)) {
+                assert new StationRules(false).isPickupStation(block) : block.getId();
+                assert !new StationRules(false, block.getItem().getId()).isPickupStation(block)
+                        : "Server BlockedIds must be honoured: " + block.getId();
+                assert new StationRules(true).isPickupStation(block) == block.getItem().getId().startsWith("Bench_")
+                        : "BenchPrefixOnly must restore the 1.0 rule: " + block.getId();
+            }
+        }
 
         var originalBench = Item.getAssetMap().getAsset("Bench_WorkBench");
         StationCarrySystem.registerItems();
@@ -205,6 +214,27 @@ public final class StationPickupTest extends JavaPlugin {
         assert bench.getTierLevel() == 2 : "Tier lost: " + label + " = " + bench.getTierLevel();
         assert Arrays.equals(bench.getUpgradeItems(), upgrades)
                 : "Upgrade items lost: " + label + " = " + Arrays.toString(bench.getUpgradeItems());
+    }
+
+    /** Acceptance matrix: every block declaring BenchBlock, written next to the result file. */
+    private static void writeStationDump(Map<String, BlockType> blocks) {
+        var dump = new StringBuilder("block\titem\tbenchPrefix\taccepted\n");
+        for (var block : new java.util.TreeMap<>(blocks).values()) {
+            if (!com.hypixel.hytale.server.core.modules.block.BlockEntity.declaresComponent(block,
+                    com.hypixel.hytale.builtin.crafting.component.BenchBlock.getComponentType())) {
+                continue;
+            }
+            var item = block.getItem();
+            dump.append(block.getId()).append('\t').append(item == null ? "" : item.getId()).append('\t')
+                    .append(item != null && item.getId().startsWith("Bench_")).append('\t')
+                    .append(StationPickupSystem.isPickupStation(block)).append('\n');
+        }
+        try {
+            Files.writeString(Path.of(System.getProperty("pickupstations.testResult"))
+                    .resolveSibling("station-dump.tsv"), dump.toString());
+        } catch (IOException error) {
+            throw new UncheckedIOException(error);
+        }
     }
 
     private static void assertNativeAssets(Map<String, Interaction> interactions,
