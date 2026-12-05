@@ -5,7 +5,7 @@
 - **Game:** Hytale
 - **Name:** Pick Up Stations
 - **Author:** MugHeadStudios
-- **Summary:** Move workbenches and crafting stations with their upgrades intact. Crouch + F to pick up; release crouch and right-click to place. Personal carry settings included.
+- **Summary:** Move workbenches and crafting stations, including from other mods, with their upgrades intact. Crouch + F to pick up; release crouch and right-click to place. Personal carry settings included.
 - **License:** All Rights Reserved
 - **Third-party distribution:** Allowed through CurseForge, for compatible launchers and clients.
 - **Project type:** Mods (server plugin with included assets)
@@ -59,7 +59,15 @@ You can also watch it in this project's Gallery tab.
 - **All the workstations:** Supports the Workbench and the other vanilla crafting
   stations: Alchemy, Arcane, Armory, Armour, Builders, Campfire, Cooking,
   Farming, Furnace, Furniture, Loom, Salvage, Tannery, Trough and Weapon
-  benches, including upgraded tiers. Does not affect chests or barrels.
+  benches, including upgraded tiers. Stations are detected from Hytale's bench
+  component, not their names, so stations added by other mods can be picked up
+  too if they use that component.
+- **Server options:** `StationSupport.json` in the mod's data folder can block
+  specific station ids, or limit pickup to vanilla-style `Bench_` stations only.
+
+This mod is for crafting stations only. It does not pick up chests, barrels, or
+crates. For those, use
+[Pick Up Chests](https://www.curseforge.com/hytale/mods/pick-up-chests).
 
 ### Controls
 
@@ -84,7 +92,7 @@ Rebound keys work too: the mod follows Hytale's **Crouch**, **Interact**, and
 
 ### Installation
 
-Requires **Hytale 0.7.7**. Dedicated servers also require **Java 25**.
+Requires **Hytale 0.7.x, or 0.8 (0.8.0-pre.7 or later)**. Dedicated servers also require **Java 25**.
 
 For single-player, put the release JAR in your Hytale `UserData\Mods` folder
 and enable PickUpStations in the world's mod list. On Windows, this is normally
@@ -111,17 +119,25 @@ By **MugHeadStudios**. Not affiliated with or endorsed by Hytale.
 
 ## Release file
 
-- **Upload:** `build\PickUpStations-1.0.0.jar` (not the test JAR)
-- **Display name:** Pick Up Stations 1.0.0 - Hytale 0.7.x
+- **Upload:** `build\PickUpStations-1.1.0.jar` (not the test JAR)
+- **Display name:** Pick Up Stations 1.1.0 - Hytale 0.7.x and 0.8
 - **Release type:** Release
-- **Supported game version:** Built and tested against 0.7.7. Select CurseForge's
-  broad `0.7` tag if no exact 0.7.7 tag is offered; the Installation section
-  and testing retain the exact 0.7.7 requirement.
+- **Supported game versions:** Select CurseForge's `0.7` tag, and the `0.8` tag
+  (or the latest 0.8 pre-release tag, if that is listed separately). One JAR
+  supports Hytale 0.7.x and 0.8.0-pre.7 or later.
 - **Dependencies:** No external mod dependencies.
 
 ### Changelog
 
-Initial public release:
+**1.1.0**
+
+- Workstations are detected by Hytale's bench component, so stations from other
+  mods that use it can be picked up.
+- New server file `StationSupport.json`: block specific station ids, or go back
+  to `Bench_` stations only.
+- One JAR runs on Hytale 0.7.x and on 0.8 (0.8.0-pre.7 or later).
+
+**1.0.0**
 
 - Pick up closed vanilla workbenches and crafting stations without losing their
   upgrades or stored state.
